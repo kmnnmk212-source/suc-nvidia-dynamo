@@ -1,0 +1,66 @@
+
+
+
+
+
+ubunntu 24
+python 3.12
+
+
+sudo apt-get update
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -yq python3-dev python3-pip python3-venv libucx0
+
+python3 -m venv venv
+source venv/bin/activate
+
+pip install "ai-dynamo[all]"
+
+
+pip install --upgrade huggingface_hub[cli]
+hf auth login
+
+sudo apt install -y build-essential libhwloc-dev libudev-dev pkg-config libssl-dev libclang-dev protobuf-compiler python3-dev cmake
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+source $HOME/.cargo/env
+cargo
+
+git clone https://github.com/ai-dynamo/dynamo.git
+cd dynamo
+
+
+cargo build --release   --manifest-path /home/m/Desktop/1/dynamo/launch/dynamo-run/Cargo.toml   --features cuda
+
+/home/m/Desktop/1/dynamo/target/release/dynamo-run
+
+
+/home/m/Desktop/1/dynamo/target/release/dynamo-run /home/m/Desktop/z/llama3.2
+
+
+
+
+
+
+
+
+(venv) m@m-HP-Z440-Workstation:~/Desktop/1/dynamo$ /home/m/Desktop/1/dynamo/target/release/dynamo-run /home/m/Desktop/z/llama3.2
+2025-10-30T19:10:08.739124Z  INFO dynamo_run: CUDA on
+2025-10-30T19:10:09.059388Z  INFO mistralrs_quant::utils::log: Automatic loader type determined to be `llama`
+2025-10-30T19:10:09.849239Z  INFO mistralrs_quant::utils::log: Model has 16 repeating layers.
+2025-10-30T19:10:09.849326Z  INFO mistralrs_quant::utils::log: Loading model according to the following repeating layer mappings:
+2025-10-30T19:10:09.849427Z  INFO mistralrs_quant::utils::log: Layers 0-15: cuda[0] (16 GB)
+100%|████████████████████████████████████████████████████████████████████████████████| 146/146 [00:00<00:00, 489.58it/s]
+2025-10-30T19:10:35.025066Z  INFO dynamo_llm::entrypoint::input::text: Ctrl-c to exit
+✔ User · hi
+How can I help you today?
+? User › 
+
+
+
+
+
+
+
+
+
+
